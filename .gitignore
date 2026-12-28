@@ -1,0 +1,23 @@
+# Never commit game files, secrets, or local certs
+games/
+gtasa/
+*.exe
+*.dll
+*.img
+*.txd
+*.asi
+*.gxt
+*.rar
+*.zip
+*.7z
+
+# Secrets & certificates
+auth.env
+config.env
+*.pem
+*.key
+*.crt
+
+# OS / editor noise
+.DS_Store
+*.log

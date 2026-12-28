@@ -1,0 +1,35 @@
+services:
+  samp-cloud:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: samp-cloud
+    restart: unless-stopped
+    shm_size: "1gb"
+    ports:
+      - "8443:8443"
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      SELKIES_BASIC_AUTH_USER: player
+      SELKIES_BASIC_AUTH_PASSWORD: CHANGE_ME
+      SAMP_WIDTH: "1280"
+      SAMP_HEIGHT: "720"
+      SAMP_FRAMERATE: "120,8-240"
+      SAMP_DRI_NODE: "/dev/dri/renderD128"
+      SAMP_ENABLE_HTTPS: "true"
+      SAMP_ENABLE_BASIC_AUTH: "true"
+    volumes:
+      # Mount your own GTA San Andreas 1.0 US + SA-MP 0.3.7 folder here
+      - ./gtasa:/home/gamer/games/gtasa
+      - samp-wine-prefix:/home/gamer/.wine-samp
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, graphics, video, utility]
+
+volumes:
+  samp-wine-prefix:

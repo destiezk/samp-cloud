@@ -1,0 +1,13 @@
+# Example Proxmox VE unprivileged LXC GPU passthrough (Debian 12)
+# Check your NVIDIA DRM card/render node on the host with: ls -l /dev/dri/by-path/
+# Note: Can be shared concurrently with other LXCs (e.g. Jellyfin) on the same host.
+
+features: nesting=1,keyctl=1
+unprivileged: 1
+dev0: /dev/nvidia0,mode=0666
+dev1: /dev/nvidiactl,mode=0666
+dev2: /dev/nvidia-modeset,mode=0666
+dev3: /dev/nvidia-uvm,mode=0666
+dev4: /dev/nvidia-uvm-tools,mode=0666
+dev5: /dev/dri/card1,mode=0666
+dev6: /dev/dri/renderD129,mode=0666
