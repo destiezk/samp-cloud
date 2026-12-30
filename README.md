@@ -1,5 +1,10 @@
 # SA-MP Cloud — Run Original GTA: San Andreas & SA-MP 0.3.7 in Your Browser
 
+![SA-MP](https://img.shields.io/badge/SA--MP-0.3.7-F59E0B)
+![NVIDIA NVENC](https://img.shields.io/badge/GPU-NVIDIA%20NVENC%20%2B%20VirtualGL-76B900?logo=nvidia&logoColor=white)
+![Proxmox LXC](https://img.shields.io/badge/Deploy-Proxmox%20LXC%20%2F%20Docker-E57000?logo=proxmox&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Proxy-Cloudflare%20WebSockets-F38020?logo=cloudflare&logoColor=white)
+
 Stream the **real Windows `gta_sa.exe` + SA-MP 0.3.7 client** from a Linux GPU server / Proxmox LXC directly into any modern browser — in **locked Kiosk mode** (no desktop, no file browser, only SA-MP), with **NVIDIA NVENC hardware encoding**, **VirtualGL GPU rendering**, **up to 240 FPS**, **Opus audio**, and **full Cloudflare Proxy (orange cloud) support** over plain HTTPS/WebSockets (no UDP/TURN ports required).
 
 > **Disclaimer:** No GTA San Andreas or SA-MP game files are included in this repository. You must provide your own legal copy of **GTA San Andreas 1.0 US** and **SA-MP 0.3.7**. This project is unaffiliated with Rockstar Games, Take-Two Interactive, SA-MP, or open.mp.
