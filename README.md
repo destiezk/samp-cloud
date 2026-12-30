@@ -13,18 +13,29 @@ Stream the **real Windows `gta_sa.exe` + SA-MP 0.3.7 client** from a Linux GPU s
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  B["Browser (Chrome / Brave / Edge)<br/>WebCodecs + Opus + Gaming Mode"]
-    -->|"HTTPS / WSS (443)<br/>Works behind Cloudflare Proxy"| RP["Reverse Proxy (NPM / Caddy / Nginx)"]
-  RP --> S["Selkies 2.3.2 (Kiosk Mode)<br/>NVENC H.264/H.265 · 8–240 FPS"]
-  subgraph HOST["Linux Host / Proxmox LXC (NVIDIA GPU)"]
-    S <--> X["Xvfb (1280x720) + VirtualGL EGL"]
-    X <--> W["Wine 32-bit<br/>samp.exe → gta_sa.exe"]
-    PA["PulseAudio Null Sink"] --> S
-    W --> PA
-  end
-  W <-->|"UDP 7777"| SRV["Any SA-MP / open.mp Server"]
+```text
+┌────────────────────────────┐   HTTPS / WSS (443)   ┌────────────────────────────┐
+│          Browser           │ ────────────────────► │       Reverse Proxy        │
+│ Chrome / Brave / Edge      │  Cloudflare Proxy OK  │   NPM / Caddy / Nginx      │
+│ WebCodecs + Opus + Gaming  │ ◄──────────────────── │                            │
+└────────────────────────────┘                       └─────────────┬──────────────┘
+                                                                   │
+┌──────────────────── Linux Host / Proxmox LXC (NVIDIA GPU) ───────┼──────────────┐
+│                                                                  ▼              │
+│   ┌───────────────────────────┐                    ┌────────────────────────┐   │
+│   │   PulseAudio Null Sink    │ ─────────────────► │   Selkies 2.3.2 Kiosk  │   │
+│   └─────────────▲─────────────┘                    │ NVENC H.264/H.265      │   │
+│                 │                                  │ 8-240 FPS · WebSockets │   │
+│   ┌─────────────┴─────────────┐                    └───────────▲────────────┘   │
+│   │        Wine 32-bit        │                                │                │
+│   │   samp.exe -> gta_sa.exe  │ ◄──────────────────────────────┘                │
+│   └─────────────┬─────────────┘     Xvfb (1280x720) + VirtualGL EGL             │
+└─────────────────┼───────────────────────────────────────────────────────────────┘
+                  │ UDP 7777
+                  ▼
+┌────────────────────────────────────┐
+│    Any SA-MP / open.mp Server      │
+└────────────────────────────────────┘
 ```
 
 ### Why this approach?
